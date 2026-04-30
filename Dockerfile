@@ -1,7 +1,7 @@
 FROM php:8.2-apache
 
-# Omogući mod_rewrite (korisno za kasnije)
 RUN a2enmod rewrite
 
-# Postavi working dir
+RUN docker-php-ext-install mysqli pdo pdo_mysql
+
 WORKDIR /var/www/html
